@@ -1,0 +1,116 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #fbfcfd; /* Zemin rengi */
+  color: #233b61; /* Ana renk */
+}
+
+/* Navbar */
+.navbar {
+  display: flex; /* Yan yana dizmek için */
+  justify-content: space-between; /* Logo solda, linkler sağda */
+  align-items: center;
+  padding: 1rem;
+  background-color: #233b61;
+  color: white;
+}
+.resimlogo {
+    height: 40px;
+    margin-right: 20px;
+}
+.menu {
+  display: flex; /* Linkleri yatay dizmek için */
+  gap: 1rem; /* Linkler arası boşluk */
+  list-style: none;
+}
+.menu li a {
+  color: white;
+  text-decoration: none;
+}
+
+button {
+    background-color: #233b61;
+    color: white; 
+    padding: 12px 20px; 
+    border: none; 
+    border-radius: 5px; 
+    cursor: pointer; 
+    transition: all 0.3s ease; /* Hover geçişini yumuşatmak için */ 
+} 
+button:hover { 
+    background-color: #f39c12; /* Hoverda turuncu */ 
+    transform: scale(1.05);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2); /* Gölge efekti */
+}
+.hero {
+  display: flex; /* Masaüstünde yazı + resim yan yana */
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem;
+}
+
+.metin {
+  flex: 1; /* Yazı alanı */
+}
+
+.arkaplan-resim {
+  flex: 1; /* Görsel alanı */
+}
+
+.hero img {
+  max-width: 100%;
+}
+
+.hizmetler {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* Masaüstünde 3 sütun */
+  gap: 1rem; /* Kutular arası boşluk */
+  padding: 2rem;
+}
+
+.hizmet {
+  background: white;
+  padding: 1rem;
+  border: 1px solid #ddd;
+  text-align: center;
+}
+
+/* (task2.html) */
+.pricing-wrapper {
+  display: flex; /* Kartları yan yana dizmek için Flex kullanımı */
+  justify-content: center; /* Ortalamak için */
+  gap: 1rem; /* Kartlar arası boşluk */
+  list-style: none; /* Liste işaretlerini kaldırmak için */
+  padding: 2rem; /* Üstten ve alttan boşluk vermek için */
+  flex-wrap: wrap; /* Küçük ekranlarda kartların alt alta düşmesi için*/
+}
+
+.card-body {
+  background: white;
+  border: 1px solid #ddd;
+  padding: 1rem;
+  flex: 1; /* Kartların eşit genişlikte olması için */
+  text-align: center;
+}
+
+/* Responsive Media */
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column; /* Mobilde resim üstte, yazı altta */
+  }
+
+  .hizmetler {
+    grid-template-columns: repeat(2, 1fr); /* Tablet için 2 sütun */
+  }
+
+  .pricing-wrapper {
+    flex-direction: column;
+    align-items: center; /* Mobilde kartlar alt alta */
+  }
+}
+
+@media (max-width: 480px) {
+  .hizmetler {
+    grid-template-columns: 1fr; /* Mobilde tek sütun */
+  }
+}
